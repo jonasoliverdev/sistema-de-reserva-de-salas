@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#274c4a">
+    <meta name="description" content="Encontre e reserve salas de reunião com facilidade.">
+    <title>Reserva Fácil — Salas de reunião</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top site-nav" aria-label="Navegação principal">
+      <div class="container-xl">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#home" aria-label="Reserva Fácil — início">
+          <span class="brand-mark" aria-hidden="true"><i class="bi bi-door-open-fill"></i></span>
+          <span class="brand-name">reserva<span>fácil</span></span>
+        </a>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavigation">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#salas">Salas</a></li>
+            <li class="nav-item"><a class="nav-link" href="#reservas">Reservas</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+            <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm px-3" href="#salas">Encontrar uma sala <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section id="home" class="hero-section">
+        <div class="container-xl">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> ESPAÇOS PARA BOAS CONVERSAS</p>
+              <h1>Espaço certo.<br><span>Reunião melhor.</span></h1>
+              <p class="hero-description">Encontre o ambiente que combina com a sua próxima ideia — e deixe a organização por nossa conta.</p>
+              <a href="#salas" class="btn btn-sand btn-lg mt-2">Explorar salas <i class="bi bi-arrow-down-right ms-2" aria-hidden="true"></i></a>
+            </div>
+            <div class="hero-aside" aria-label="Resumo do espaço">
+              <div class="hero-aside-top"><i class="bi bi-calendar2-check" aria-hidden="true"></i><span>AGENDA DO ESCRITÓRIO</span></div>
+              <div class="hero-stat"><strong>4</strong><span>espaços para<br>encontrar seu ritmo</span></div>
+              <div class="hero-aside-bottom"><span class="availability-dot"></span> Salas equipadas e prontas para você</div>
+              <div class="hero-decoration" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="hero-index" aria-hidden="true">01 / 04</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="salas" class="section-space rooms-section">
+        <div class="container-xl">
+          <div class="section-heading d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+            <div>
+              <p class="eyebrow"><span>01</span> ESCOLHA SEU ESPAÇO</p>
+              <h2>Salas que fazem<br class="d-sm-none"> acontecer.</h2>
+            </div>
+            <p class="section-intro mb-1">De uma conversa rápida a um grande encontro, temos o espaço para cada momento.</p>
+          </div>
+          <div class="row g-4 mt-2" id="roomsGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="reservas" class="section-space reservations-section">
+        <div class="container-xl">
+          <div class="section-heading d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+            <div>
+              <p class="eyebrow"><span>02</span> TUDO EM UM SÓ LUGAR</p>
+              <h2>Agenda de reservas.</h2>
+            </div>
+            <p class="section-intro mb-1">Acompanhe os próximos encontros e mantenha a equipe em sintonia.</p>
+          </div>
+          <div class="table-shell mt-4">
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead>
+                  <tr><th scope="col">Sala</th><th scope="col">Responsável</th><th scope="col">Data</th><th scope="col">Horário</th><th scope="col">Status</th><th scope="col" class="text-end">Ação</th></tr>
+                </thead>
+                <tbody id="reservationsTableBody"></tbody>
+              </table>
+            </div>
+            <div class="table-footnote"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Protótipo demonstrativo: os dados desta agenda não são salvos após encerrar a sessão.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" class="section-space contact-section">
+        <div class="container-xl">
+          <div class="contact-panel row g-0">
+            <div class="col-lg-5 contact-copy">
+              <p class="eyebrow eyebrow-light"><span>03</span> PRECISA DE UMA MÃO?</p>
+              <h2>Vamos conversar.</h2>
+              <p>Conte para a gente o que você precisa. Nossa equipe ajuda a encontrar a melhor configuração para o seu encontro.</p>
+              <div class="contact-detail"><span class="contact-icon"><i class="bi bi-envelope" aria-hidden="true"></i></span><span>Fale com a equipe<br><strong>espacos@reservafacil.com</strong></span></div>
+            </div>
+            <div class="col-lg-7 contact-form-wrap">
+              <form id="contactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-sm-6"><label for="contactName" class="form-label">Nome</label><input type="text" class="form-control" id="contactName" name="name" placeholder="Seu nome" autocomplete="name" required><div class="invalid-feedback">Informe seu nome.</div></div>
+                  <div class="col-sm-6"><label for="contactEmail" class="form-label">E-mail</label><input type="email" class="form-control" id="contactEmail" name="email" placeholder="voce@empresa.com" autocomplete="email" required><div class="invalid-feedback">Digite um e-mail válido.</div></div>
+                  <div class="col-12"><label for="contactSubject" class="form-label">Assunto</label><input type="text" class="form-control" id="contactSubject" name="subject" placeholder="Como podemos ajudar?" required><div class="invalid-feedback">Informe o assunto.</div></div>
+                  <div class="col-12"><label for="contactMessage" class="form-label">Mensagem</label><textarea class="form-control" id="contactMessage" name="message" rows="3" placeholder="Escreva sua mensagem..." required></textarea><div class="invalid-feedback">Escreva uma mensagem.</div></div>
+                  <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center gap-3"><button class="btn btn-brand" type="submit">Enviar mensagem <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></button><span id="contactFeedback" class="form-feedback" role="status" aria-live="polite"></span></div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container-xl d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <a class="footer-brand" href="#home"><i class="bi bi-door-open-fill me-2" aria-hidden="true"></i>reservafácil</a>
+        <p class="mb-0">Feito para abrir espaço a boas ideias. <span>© <span id="currentYear"></span> Reserva Fácil</span></p>
+      </div>
+    </footer>
+
+    <!-- Modal: reserva -->
+    <div class="modal fade" id="reservationModal" tabindex="-1" aria-labelledby="reservationModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="reservationForm" novalidate>
+          <div class="modal-header">
+            <div><p class="eyebrow mb-1">NOVA RESERVA</p><h2 class="modal-title fs-4" id="reservationModalTitle">Vamos marcar um encontro.</h2><p class="small text-secondary mb-0 mt-1">Sala: <strong id="reservationRoomName">—</strong></p></div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cancelar e fechar"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="reservationRoomId" name="roomId">
+            <div class="row g-3">
+              <div class="col-12"><label for="requesterName" class="form-label">Nome do solicitante</label><input type="text" class="form-control" id="requesterName" name="requesterName" autocomplete="name" required><div class="invalid-feedback">Informe o nome do solicitante.</div></div>
+              <div class="col-12"><label for="requesterEmail" class="form-label">E-mail</label><input type="email" class="form-control" id="requesterEmail" name="requesterEmail" autocomplete="email" required><div class="invalid-feedback">Digite um e-mail válido.</div></div>
+              <div class="col-sm-6"><label for="reservationDate" class="form-label">Data da reserva</label><input type="date" class="form-control" id="reservationDate" name="date" required><div class="invalid-feedback">Escolha uma data válida.</div></div>
+              <div class="col-sm-6"><label for="reservationTime" class="form-label">Horário</label><select class="form-select" id="reservationTime" name="time" required><option value="" selected disabled>Selecione</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select><div class="invalid-feedback">Selecione um horário.</div></div>
+              <div class="col-12"><label for="reservationNotes" class="form-label">Observações <span class="text-secondary fw-normal">(opcional)</span></label><textarea class="form-control" id="reservationNotes" name="notes" rows="3" placeholder="Algum detalhe importante para preparar a sala?"></textarea></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-brand">Confirmar reserva <i class="bi bi-check2 ms-1" aria-hidden="true"></i></button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: detalhes da sala -->
+    <div class="modal fade" id="roomDetailsModal" tabindex="-1" aria-labelledby="roomDetailsTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content details-modal-content">
+          <div class="modal-header border-0 pb-0"><span class="eyebrow mb-0">CONHEÇA O ESPAÇO</span><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+          <div class="modal-body pt-3">
+            <img id="detailsImage" class="details-image" src="" alt="">
+            <div class="row g-4 mt-1">
+              <div class="col-md-7"><h2 class="h3" id="roomDetailsTitle">—</h2><p class="text-secondary" id="detailsDescription"></p><h3 class="details-subtitle">Equipamentos</h3><div id="detailsEquipment" class="equipment-list"></div></div>
+              <div class="col-md-5"><div class="details-sidebox"><h3 class="details-subtitle">Recursos disponíveis</h3><ul id="detailsResources" class="details-list"></ul><h3 class="details-subtitle mt-4">Regras de uso</h3><ul class="details-list"><li>Deixe a sala organizada ao finalizar.</li><li>Avise a equipe se precisar de suporte.</li><li>Cancele a reserva se seus planos mudarem.</li></ul></div></div>
+            </div>
+          </div>
+          <div class="modal-footer border-0"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: confirmação de exclusão -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content text-center p-2">
+          <div class="modal-body pt-4"><span class="delete-icon"><i class="bi bi-trash3" aria-hidden="true"></i></span><h2 class="h5 mt-3" id="deleteModalTitle">Excluir reserva?</h2><p class="text-secondary mb-1">Deseja realmente excluir esta reserva?</p><p class="small text-secondary" id="deleteReservationSummary"></p></div>
+          <div class="modal-footer justify-content-center border-0 pt-0"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Não</button><button type="button" class="btn btn-danger" id="confirmDeleteButton">Sim</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: sucesso -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content text-center p-2">
+          <div class="modal-body pt-4"><span class="success-icon"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p class="eyebrow mt-3 mb-1">TUDO CERTO</p><h2 class="h4" id="successModalTitle">Reserva realizada com sucesso!</h2><p class="text-secondary mb-0" id="successMessage">A sala já está na sua agenda.</p></div>
+          <div class="modal-footer justify-content-center border-0 pt-0"><button type="button" class="btn btn-brand px-4" data-bs-dismiss="modal">Entendi</button></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
